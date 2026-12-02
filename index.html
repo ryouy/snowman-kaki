@@ -91,27 +91,27 @@ main.winter-demo{height:auto;min-height:100dvh;max-width:650px;overflow:visible;
 .winter-demo .devbuttons{grid-column:1/-1;margin:0;justify-content:flex-end;gap:5px}
 .winter-demo .devbuttons button{min-height:27px;padding:2px 9px;font-size:11px;white-space:nowrap}
 @media(min-width:580px){.winter-demo .dev-body{grid-template-columns:auto 52px auto minmax(0,1fr) auto}.winter-demo .devbuttons{grid-column:auto}}
-</style>
+#winterPanel[hidden]{display:none!important}.winter-demo #winterToggle{padding:0;background:transparent;border:0;display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:38px}.winter-demo #winterToggle svg{width:30px;height:30px}.chat-character{text-align:center;padding:8px}.chat-character img{width:140px;height:140px;object-fit:contain}.winter-demo .devbuttons{flex-wrap:wrap}.winter-demo .dev-body{grid-template-columns:auto 52px auto minmax(0,1fr)}.winter-demo .devbuttons{grid-column:1/-1}.winter-demo .winter-yard svg{max-height:220px}</style>
 <main class="scene winter-demo" data-slug="a">
   <header class="home-header">
     <div>
-      <h1 class="logo"><img id="face" src="img/char-a-icon.png" alt="">しゃべる柿の木</h1>
+      <h1 class="logo"><button id="winterToggle" type="button" aria-label="雪だるまを開く" aria-expanded="false" aria-controls="winterPanel"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="22" r="9" fill="#fff" stroke="#788e99"/><circle cx="16" cy="10" r="6" fill="#fff" stroke="#788e99"/><path d="M9 15h14" stroke="#b76d48" stroke-width="3"/><circle cx="14" cy="9" r="1" fill="#49565c"/><circle cx="18" cy="9" r="1" fill="#49565c"/><path d="M16 11l4 1-4 1" fill="#d98a45"/></svg></button><img id="face" src="img/char-a-icon.png" alt="">しゃべる柿の木</h1>
       <small>冬の庭</small>
     </div>
     <small id="date"></small>
   </header>
 
-  <section class="dev" aria-label="開発用設定"><div class="dev-caption">開発用設定</div><div class="dev-body">
+  <div id="winterPanel" hidden><section class="dev" aria-label="開発用設定"><div class="dev-caption">開発用設定</div><div class="dev-body">
     
     <label for="character">柿</label><select id="character"><option value="a">A</option><option value="b">B</option><option value="c">C</option></select><label for="snow">天候</label>
     <select id="snow">
-      <option value="0">曇り・積雪なし（0回）</option><option value="-2">晴れ・暖かい（融解）</option><option value="-3">雨（融解）</option>
-      <option value="1">小雪・少量（1回）</option>
-      <option value="3">雪・積雪あり（3回）</option>
-      <option value="5" selected>大雪・積雪多め（5回）</option>
+      <option value="0">曇り・積雪なし</option><option value="-2">晴れ・暖かい（融解）</option><option value="-3">雨（融解）</option>
+      <option value="1">小雪</option>
+      <option value="3">雪</option>
+      <option value="5" selected>大雪</option>
     </select>
     <div class="devbuttons">
-      <button type="button" class="secondary" id="next">翌日へ</button>
+      <button type="button" class="secondary" id="next">翌日へ</button><button type="button" class="secondary" id="nextSlot">次の時間帯へ</button>
       <button type="button" class="secondary" id="snowDay">雪の日へ</button>
       <button type="button" class="secondary" id="reset">リセット</button>
     </div>
@@ -122,24 +122,13 @@ main.winter-demo{height:auto;min-height:100dvh;max-width:650px;overflow:visible;
       <rect width="400" height="250" fill="transparent"/>
       
 
-      <g id="tree" transform="translate(-2 10) scale(.88)">
-        <g stroke="#79634f" stroke-linecap="round" fill="none">
-          <path d="M123 196Q128 142 120 92L117 57" stroke-width="15"/>
-          <path d="M124 137L80 104 58 69M122 118L169 79 180 47M120 94L95 57 91 32M143 99L154 51M82 105L46 101M165 81L199 70" stroke-width="8"/>
-          <path d="M58 69L40 47M58 69L65 43M180 47L202 34M95 57L76 45" stroke-width="4"/>
-        </g>
-        <g id="treeSnow" stroke="#fbfcfc" stroke-width="8" stroke-linecap="round" fill="none">
-          <path d="M46 96L78 99M61 65L80 91M151 86L167 73M173 56L180 44M94 52L117 84M184 70L199 65"/>
-        </g>
-      </g>
-
       <g id="groundPile" transform="translate(0 0)"></g>
       <g id="snowmanShadow"><ellipse cx="313" cy="213" rx="49" ry="8" fill="#9db2bb" opacity=".22"/></g>
       <g id="snowman"></g>
       <g id="effect"></g>
       <g id="flakes"></g>
 
-      <g id="kakiChar"><image id="characterArt" href="img/char-a.png" x="126" y="49" width="148" height="148"/></g>
+      
     </svg>
     <span class="weather" id="weather"></span>
   </div>
@@ -164,7 +153,7 @@ main.winter-demo{height:auto;min-height:100dvh;max-width:650px;overflow:visible;
     </div>
   </section>
 
-  <div class="talk" id="chat-pane"><div class="chat" id="chat" aria-live="polite">
+  </div><div class="chat-character"><img id="characterArt" src="img/char-a.png" alt="柿"></div><div class="talk" id="chat-pane"><div class="chat" id="chat" aria-live="polite">
     <div class="msg tree">寒くなったね。雪が積もったら、一緒に雪だるまを作ってみない？</div>
   </div></div>
 
@@ -184,26 +173,29 @@ main.winter-demo{height:auto;min-height:100dvh;max-width:650px;overflow:visible;
 <script>
 const $ = id => document.getElementById(id);
 const key = 'kaki-winter-native-v1';
+const clock=()=>new Date(Date.now()+((state.offset||0)*24+(state.hours||0))*3600000);
+const slotHour=()=>Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tokyo",hour:"2-digit",hourCycle:"h23"}).format(clock()));
+const slot=()=>slotHour()<6?-1:Math.floor((slotHour()-6)/6);
+const available=()=>state.snow>0 && slot()>=0 && !(state.slots||[]).includes(slot());
 const day = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
-const fresh = () => ({ total: 0, used: 0, date: day(), offset: 0, snow: 5, character: "a", variant: -1, records: [], gathered: 0, completedOn: null });
+const fresh = () => ({ total: 0, used: 0, date: day(), offset: 0, hours:0, slots:[], version:2, snow: 5, character: "a", variant: -1, records: [], gathered: 0, completedOn: null });
 let state = fresh();
 try {
   const s = JSON.parse(localStorage.getItem(key));
   if (s && Number.isInteger(s.total) && s.total >= 0 && s.total <= 10 && Number.isInteger(s.used) && s.used >= 0 && s.used <= 5 && [-3,-2,0,1,3,5].includes(s.snow)) {
-    state = { ...state, ...s };
+    state = { ...state, ...s }; if(s.version!==2){state.total=Math.ceil(s.total*3/10);state.slots=[];state.version=2;}
   }
 } catch {}
 
 function today() {
-  const d = new Date(day() + 'T12:00:00+09:00');
-  d.setUTCDate(d.getUTCDate() + state.offset);
+  const d = clock();
   return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(d);
 }
 function roll() {
   if (state.date !== today()) {
-    if(state.total>0 && state.snow<=0){state.total=Math.max(0,state.total-(state.snow===-3?4:state.snow===-2?3:1));if(!state.total){state.variant=-1;state.completedOn=null;}}
+    if(state.total>0 && state.snow<=0){state.total=Math.max(0,state.total-1);if(!state.total){state.variant=-1;state.completedOn=null;}}
     state.date = today();
-    state.used = 0;
+    state.used = 0; state.slots=[];
   }
 }
 function save() {
@@ -240,13 +232,13 @@ function drawSnowman(n){
   }
   return a;
 }
-const names=['ふつう','ニット帽','くま','うさぎ','柿だるま'];
-function accessory(v){return ['', '<path d="M290 100v-13q22-26 44 0v13z" fill="#658a9f"/><circle cx="312" cy="78" r="5" fill="#658a9f"/>','<circle cx="292" cy="88" r="9" fill="#fff" stroke="#c4d3d9"/><circle cx="332" cy="88" r="9" fill="#fff" stroke="#c4d3d9"/>','<ellipse cx="300" cy="78" rx="7" ry="19" fill="#fff" stroke="#c4d3d9"/><ellipse cx="324" cy="78" rx="7" ry="19" fill="#fff" stroke="#c4d3d9"/>','<ellipse cx="312" cy="85" rx="17" ry="11" fill="#e99845"/><path d="M300 77q12-9 24 0q-12 7-24 0" fill="#71845a"/>'][v]||'';}
+const names=['ふつう','ニット帽','くま','うさぎ','柿だるま','星の雪だるま'];
+function accessory(v){if(v===5)return '<path d="M312 58l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#e9c267" stroke="#a78b42"/><circle cx="288" cy="113" r="3" fill="#e9c267"/><circle cx="336" cy="113" r="3" fill="#e9c267"/>';return ['', '<path d="M290 100v-13q22-26 44 0v13z" fill="#658a9f"/><circle cx="312" cy="78" r="5" fill="#658a9f"/>','<circle cx="292" cy="88" r="9" fill="#fff" stroke="#c4d3d9"/><circle cx="332" cy="88" r="9" fill="#fff" stroke="#c4d3d9"/>','<ellipse cx="300" cy="78" rx="7" ry="19" fill="#fff" stroke="#c4d3d9"/><ellipse cx="324" cy="78" rx="7" ry="19" fill="#fff" stroke="#c4d3d9"/>','<ellipse cx="312" cy="85" rx="17" ry="11" fill="#e99845"/><path d="M300 77q12-9 24 0q-12 7-24 0" fill="#71845a"/>'][v]||'';}
 function drawGroundPile(ratio) {
   if (!ratio) return '';
   const rx = 38 * ratio;
   const ry = 16 * ratio;
-  const x = 150;
+  const x = 110;
   const y = 205;
   return `
     <ellipse cx="${x}" cy="${y+4}" rx="${rx+4}" ry="${ry}" fill="#b3c2c8" opacity=".22"/>
@@ -262,44 +254,44 @@ function drawFlakes(snow) {
 function render() {
   roll();
   const n = state.total;
-  $("character").value=state.character; document.querySelector("main").dataset.slug=state.character; $("face").src=`img/char-${state.character}-icon.png`; $("characterArt").setAttribute("href",`img/char-${state.character}.png`);
-  const left = Math.max(0, state.snow - state.used);
-  const ratio = state.snow>0 ? left / 5 : 0;
+  $("character").value=state.character; document.querySelector("main").dataset.slug=state.character; $("face").src=`img/char-${state.character}-icon.png`; $("characterArt").src=`img/char-${state.character}.png`;
+  const left = available()?1:0;
+  const ratio = state.snow>0 ? Math.max(0,3-(state.slots||[]).length)/3 : 0;
   $('date').textContent = state.date.slice(5).replace('-', '/');
   $('snow').value = String(state.snow);
   $('weather').textContent = ({'-3':'雨 · 融解','-2':'晴れ · 融解',0:'曇り · 積雪なし',1:'小雪 · うっすら積雪',3:'雪 · 積雪あり',5:'雪 · たっぷり積雪'})[state.snow];
-  $('progress').textContent = n + ' / 10';
-  $('fill').style.width = (n * 10) + '%';
+  $('progress').textContent = n + ' / 3';
+  $('fill').style.width = (n / 3 * 100) + '%';
   $('ticks').innerHTML = Array.from({length:10}, (_,i) => `<i style="background:${i < n ? 'rgba(255,255,255,.34)' : 'transparent'}"></i>`).join('');
-  $('remaining').textContent = n === 10 ? '完成しました' : state.snow<=0 ? '積雪なし・雪が降ったら再開' : `今日あと ${left} 回`;
-  $('collect').disabled = !left || n === 10;
-  $('collect').textContent = n === 10 ? '完成' : left ? (state.variant>=0?'雪だるまを直す':'雪を集める') : state.snow<=0 ? '積雪なし' : '今日はおしまい';
+  $('remaining').textContent = n === 3 ? '完成しました' : state.snow<=0 ? '積雪なし' : slot()<0 ? '朝6時から' : `${['朝','昼','夜'][slot()]}・${left?'雪集めできます':'この時間帯は完了'}（今日 ${(state.slots||[]).length}/3）`;
+  $('collect').disabled = !left || n === 3;
+  $('collect').textContent = n === 3 ? '完成' : left ? (state.variant>=0?'雪だるまを直す':'雪を集める') : state.snow<=0 ? '積雪なし' : '次の時間帯までお休み';
 
-  $('treeSnow').style.opacity = ratio ? Math.max(.12, ratio) : 0;
+
   $('groundPile').innerHTML = drawGroundPile(ratio);
   $('snowmanShadow').style.opacity = n ? String(Math.min(1,n/4)) : "0";
-  $('snowman').innerHTML = drawSnowman(n) + (n === 10 && state.variant >= 0 ? accessory(state.variant) : '');
+  $('snowman').innerHTML = drawSnowman([0,3,6,10][n]) + (n === 3 && state.variant >= 0 ? accessory(state.variant) : '');
   $('flakes').innerHTML = drawFlakes(Math.max(0,state.snow));
   save();
 }
 
 $('collect').onclick = () => {
   roll();
-  if (state.used >= state.snow || state.total >= 10) {
+  if (!available() || state.total >= 3) {
     render();
     return;
   }
-  state.used++;
+  state.used++; state.slots.push(slot());
   state.total++; state.gathered++;
-  if(state.total===10){state.variant=Math.floor(Math.random()*names.length);state.records.push({variant:state.variant,date:state.date});state.completedOn=state.date;}
+  if(state.total===3){state.variant=Math.random()<0.03?5:Math.floor(Math.random()*5);state.records.push({variant:state.variant,date:state.date});state.completedOn=state.date;}
   render();
 
   $('snowman').classList.remove('pop');
   void $('snowman').getBoundingClientRect();
   $('snowman').classList.add('pop');
 
-  const fromX = state.used % 2 ? 150 : 104;
-  const fromY = state.used % 2 ? 202 : 104;
+  const fromX = 110;
+  const fromY = 202;
   $('effect').innerHTML = `
     <circle r="5" fill="white" stroke="#bfd1d8">
       <animateMotion dur=".48s" path="M${fromX} ${fromY} Q250 68 312 162" fill="freeze"/>
@@ -308,20 +300,21 @@ $('collect').onclick = () => {
 
   const lines = {
     1:'最初の雪が集まってきたね。',
-    5:'体がしっかりしてきたね。',
-    8:'顔が見えてきたよ。',
-    10:`できた！ 今回は「${names[state.variant]}」だね。`
+    2:'体がしっかりしてきたね。',
+    3:`できた！ 今回は「${names[state.variant]}」だね。`
   };
   if (lines[state.total]) say(lines[state.total]);
   else if (state.used === state.snow) say('今日はここまで。また雪が積もったら続きを作ろう。');
 };
 
 $('character').onchange=e=>{state.character=e.target.value;render()};
-$('album').onclick=()=>{ $('records').innerHTML=names.map((name,i)=>{const count=state.records.filter(r=>r.variant===i).length;return `<div class="record"><svg viewBox="245 55 135 160" style="width:65px;opacity:${count?1:.2}">${drawSnowman(10)}${accessory(i)}</svg><span>${count?name:'未発見'}<small>${count}体</small></span></div>`}).join(''); $('stats').textContent=`完成 ${state.records.length}体　雪集め ${state.gathered}回`; $('collection').showModal();}; $('closeAlbum').onclick=()=>$('collection').close();
+$('album').onclick=()=>{ $('records').innerHTML=names.map((name,i)=>{const count=state.records.filter(r=>r.variant===i).length;return `<div class="record"><svg viewBox="245 55 135 160" style="width:65px;opacity:${count?1:.2}">${i===5&&!count?'<text x="312" y="145" text-anchor="middle" font-size="65" fill="#68767d">?</text>':drawSnowman(10)+accessory(i)}</svg><span>${count?name:i===5?'シークレット':'未発見'}<small>${count}体</small></span></div>`}).join(''); $('stats').textContent=`完成 ${state.records.length}体　雪集め ${state.gathered}回`; $('collection').showModal();}; $('closeAlbum').onclick=()=>$('collection').close();
 $('snow').onchange = e => {
   state.snow = Number(e.target.value);
   render();
 };
+$('winterToggle').onclick=()=>{const p=$('winterPanel');p.hidden=!p.hidden;$('winterToggle').setAttribute('aria-expanded',String(!p.hidden));};
+$('nextSlot').onclick=()=>{const h=slotHour();state.hours+=(h<6?6:h<12?12:h<18?18:30)-h;render();};
 $('next').onclick = () => {
   const before=state.total; state.offset++;
   render(); if(state.total<before)say(state.total?'雪だるま、少し溶けたみたい。':'また雪が降ったら作ろうね。');
@@ -345,10 +338,10 @@ $('form').onsubmit = e => {
   if (!t) return;
   say(t, true);
   $('message').value = '';
-  say(state.total === 10 ? '雪だるまも喜んでる気がするね。' : '冬の庭も、こうして一緒に過ごすと楽しいね。');
+  say(state.total === 3 ? '雪だるまも喜んでる気がするね。' : '冬の庭も、こうして一緒に過ごすと楽しいね。');
 };
 
 render();
-setInterval(() => { if (state.date !== today()) render(); }, 30000);
+setInterval(() => { render(); }, 30000);
 </script>
 </html>
